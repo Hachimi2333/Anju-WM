@@ -1,0 +1,62 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/anju-protocol",
+    "crates/anju-flutter-sys",
+    "crates/anju-flutter",
+    "crates/anju-services",
+    "crates/anju-compositor",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.80"
+license = "MIT"
+repository = "https://github.com/Hachimi2333/anju-wm"
+
+[workspace.dependencies]
+# Internal workspace crates
+anju-protocol = { path = "crates/anju-protocol" }
+anju-flutter-sys = { path = "crates/anju-flutter-sys" }
+anju-flutter = { path = "crates/anju-flutter" }
+anju-services = { path = "crates/anju-services" }
+
+# Core Wayland & event loop
+smithay = { version = "0.7", default-features = false }
+calloop = "0.14"
+
+# Serialization & configuration
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+toml = "0.8"
+
+# Error handling & structured logging
+thiserror = "2.0"
+anyhow = "1.0"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+
+# Linux desktop & system integration
+zbus = { version = "5", default-features = false, features = ["tokio"] }
+tokio = { version = "1", features = ["rt-multi-thread", "sync", "time", "macros"] }
+freedesktop-desktop-entry = "0.7"
+freedesktop-icons = "0.4"
+clap = { version = "4.5", features = ["derive"] }
+dirs = "6.0"
+png = "0.17"
+
+# FFI & build dependencies
+bindgen = "0.71"
+libc = "0.2"
+
+[workspace.lints.rust]
+unsafe_op_in_unsafe_fn = "warn"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+
+[profile.release]
+lto = "thin"
+codegen-units = 4
+strip = "symbols"

@@ -1,0 +1,40 @@
+[package]
+name = "anju-compositor"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "anju-wm"
+path = "src/main.rs"
+
+[dependencies]
+anju-flutter.workspace = true
+anju-protocol.workspace = true
+anju-services.workspace = true
+anyhow.workspace = true
+calloop.workspace = true
+clap.workspace = true
+dirs.workspace = true
+png.workspace = true
+smithay = { workspace = true, features = [
+    "backend_drm",
+    "backend_egl",
+    "backend_gbm",
+    "backend_libinput",
+    "backend_session_libseat",
+    "backend_udev",
+    "backend_winit",
+    "desktop",
+    "renderer_gl",
+    "use_system_lib",
+    "wayland_frontend",
+    "xwayland",
+] }
+tracing.workspace = true
+tracing-subscriber.workspace = true
+
+[lints]
+workspace = true
