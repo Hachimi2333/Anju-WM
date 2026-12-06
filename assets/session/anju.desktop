@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=Anju Desktop
+Comment=Stacking Wayland desktop environment inspired by Nabari Anju
+Exec=/usr/local/bin/anju-wm --backend drm --bundle /usr/local/share/anju-wm/bundle
+TryExec=/usr/local/bin/anju-wm
+Type=Application
+DesktopNames=Anju
+Keywords=wayland;compositor;desktop;anju;

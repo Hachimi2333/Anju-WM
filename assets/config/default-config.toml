@@ -1,0 +1,36 @@
+# Default configuration for anju-wm
+# Copied automatically to ~/.config/anju/config.toml on first launch.
+
+theme_mode = "dark"
+taskbar_item_style = "compact"
+terminal_command = "gnome-terminal"
+output_scale = 1.0
+workspace_count = 4
+
+# Optional custom wallpaper paths (leave commented to use the procedural Nabari Anju canvas)
+# wallpaper_dark = "/path/to/dark-wallpaper.png"
+# wallpaper_light = "/path/to/light-wallpaper.png"
+
+pinned_apps = [
+  "org.gnome.Terminal",
+  "firefox-esr",
+  "org.gnome.Nautilus",
+]
+
+[[start_tile_groups]]
+title = "Essentials"
+
+[[start_tile_groups.items]]
+app_id = "org.gnome.Terminal"
+size = "wide"
+custom_label = "Terminal"
+
+[[start_tile_groups.items]]
+app_id = "firefox-esr"
+size = "medium"
+custom_label = "Firefox"
+
+[[start_tile_groups.items]]
+app_id = "org.gnome.Nautilus"
+size = "medium"
+custom_label = "Files"
