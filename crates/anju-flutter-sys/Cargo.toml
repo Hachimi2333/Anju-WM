@@ -1,0 +1,15 @@
+[package]
+name = "anju-flutter-sys"
+description = "Raw bindgen FFI bindings for Flutter Engine's C embedder API (embedder.h)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+links = "flutter_engine"
+
+[build-dependencies]
+bindgen.workspace = true
+
+[lints]
+workspace = true
